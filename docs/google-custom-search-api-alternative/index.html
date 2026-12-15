@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Custom Search JSON API alternative: keep your code, change one host</title>
+<meta name="description" content="Google Custom Search JSON API is closed to new customers and existing users must move by 1 January 2027. A drop-in alternative with the same /customsearch/v1 path, parameters and JSON. Migration guide with code.">
+<link rel="canonical" href="https://projectworks007.github.io/apify-data-mcp/google-custom-search-api-alternative/">
+<link rel="stylesheet" href="../reports/assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google Custom Search JSON API alternative: keep your code, change one host">
+<meta property="og:description" content="Same /customsearch/v1 path, same parameters, same JSON. Move before 1 January 2027 without rewriting your parser.">
+<meta property="og:url" content="https://projectworks007.github.io/apify-data-mcp/google-custom-search-api-alternative/">
+<style>
+table{border-collapse:collapse;width:100%;margin:1em 0}th,td{border:1px solid #ccd;padding:.4em .6em;text-align:left;vertical-align:top}
+pre{background:#f4f6fa;border:1px solid #dde;padding:.8em;overflow-x:auto;font-size:.9em}code{font-size:.95em}
+.cta{display:inline-block;background:#0b5fff;color:#fff;padding:.6em 1.1em;border-radius:6px;text-decoration:none;font-weight:600}
+.note{background:#fff8e6;border-left:4px solid #f0b400;padding:.6em .9em}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Google Custom Search JSON API alternative: keep your code, change one host","datePublished":"2026-12-15","author":{"@type":"Organization","name":"highbrow_fame"},"about":"Migrating from the Google Custom Search JSON API before 1 January 2027"}</script>
+</head>
+<body>
+<header class="site"><a class="brand" href="../">Data reports</a>
+<nav><a href="../actors/">All data APIs</a><a href="https://github.com/projectworks007/apify-data-mcp">GitHub</a></nav></header>
+<main>
+<h1>Google Custom Search JSON API alternative: keep your code, change one host</h1>
+
+<p><strong>Google has closed the Custom Search JSON API to new customers, and existing customers have until 1 January 2027 to move</strong> (<a href="https://developers.google.com/custom-search/v1/overview">Google's overview page</a>). If your site search, SEO script or internal tool calls <code>www.googleapis.com/customsearch/v1</code>, it stops working then.</p>
+
+<p>The <strong>Google Custom Search JSON API Alternative</strong> answers the same request with the same JSON: the same <code>/customsearch/v1</code> path, the same parameters, <code>items[]</code> with <code>title</code>, <code>link</code>, <code>snippet</code>, <code>queries.nextPage</code>, <code>searchInformation</code> and the same error format. Your parser, your pagination and your error handling keep working. You change the host and add two headers.</p>
+
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/google-custom-search-json-api-alternative-drop-in-search">Try it free: 50 searches a month on RapidAPI</a></p>
+
+<h2 id="what-changes">What changes in your code</h2>
+<ol>
+<li>Host: <code>https://www.googleapis.com</code> becomes <code>https://google-custom-search-json-api-alternative-drop-in-search.p.rapidapi.com</code>. The path stays <code>/customsearch/v1</code>.</li>
+<li>Add two headers: <code>X-RapidAPI-Key</code> (your RapidAPI key) and <code>X-RapidAPI-Host</code> (the host above).</li>
+<li>Give the request up to 60 seconds before it times out (answers take 10–30 seconds, see <a href="#limits">limits</a>).</li>
+</ol>
+<p><code>key</code> and <code>cx</code> are accepted and ignored, so you can leave them in your code.</p>
+
+<h3>curl</h3>
+<pre><code># Before
+curl "https://www.googleapis.com/customsearch/v1?key=$GOOGLE_KEY&amp;cx=$CX&amp;q=best+running+shoes&amp;num=10"
+
+# After
+curl --max-time 60 "https://google-custom-search-json-api-alternative-drop-in-search.p.rapidapi.com/customsearch/v1?q=best+running+shoes&amp;num=10" \
+  -H "X-RapidAPI-Key: $RAPIDAPI_KEY" \
+  -H "X-RapidAPI-Host: google-custom-search-json-api-alternative-drop-in-search.p.rapidapi.com"</code></pre>
+
+<h3>Python</h3>
+<pre><code>import requests
+
+HOST = "google-custom-search-json-api-alternative-drop-in-search.p.rapidapi.com"
+
+# Before: requests.get("https://www.googleapis.com/customsearch/v1",
+#                      params={"key": GOOGLE_KEY, "cx": CX, "q": "best running shoes", "num": 10})
+r = requests.get(
+    f"https://{HOST}/customsearch/v1",
+    params={"q": "best running shoes", "num": 10},
+    headers={"X-RapidAPI-Key": RAPIDAPI_KEY, "X-RapidAPI-Host": HOST},
+    timeout=60,
+)
+r.raise_for_status()
+for item in r.json().get("items", []):
+    print(item["title"], item["link"])</code></pre>
+
+<h3>Node.js</h3>
+<pre><code>const HOST = "google-custom-search-json-api-alternative-drop-in-search.p.rapidapi.com";
+
+// Before: fetch(`https://www.googleapis.com/customsearch/v1?key=${GOOGLE_KEY}&amp;cx=${CX}&amp;q=...`)
+const url = new URL(`https://${HOST}/customsearch/v1`);
+url.search = new URLSearchParams({ q: "best running shoes", num: "10" });
+const res = await fetch(url, {
+  headers: { "X-RapidAPI-Key": process.env.RAPIDAPI_KEY, "X-RapidAPI-Host": HOST },
+  signal: AbortSignal.timeout(60000),
+});
+const data = await res.json();
+for (const item of data.items ?? []) console.log(item.title, item.link);</code></pre>
+
+<h2 id="parameters">Parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Status</th></tr>
+<tr><td><code>q</code>, <code>num</code> (1–10), <code>start</code> (1–100, start + num ≤ 101)</td><td>Same as Google</td></tr>
+<tr><td><code>gl</code>, <code>hl</code>, <code>lr</code>, <code>cr</code>, <code>safe</code></td><td>Same as Google</td></tr>
+<tr><td><code>siteSearch</code>, <code>siteSearchFilter</code>, <code>exactTerms</code>, <code>excludeTerms</code>, <code>orTerms</code>, <code>hq</code>, <code>fileType</code>, <code>dateRestrict</code>, <code>filter</code></td><td>Same as Google</td></tr>
+<tr><td><code>key</code>, <code>cx</code></td><td>Accepted and ignored (RapidAPI handles the key)</td></tr>
+<tr><td><code>searchType=image</code></td><td>Not offered: web results only (answers 400)</td></tr>
+<tr><td><code>sort</code>, <code>linkSite</code>, <code>lowRange</code>, <code>highRange</code>, <code>rights</code>, <code>img*</code>, <code>c2coff</code>, <code>googlehost</code></td><td>Ignored</td></tr>
+</table>
+
+<h2 id="cx">Your search engine was limited to certain sites?</h2>
+<p><code>cx</code> is ignored, so results come from the whole web. To keep a site search, send <code>siteSearch=example.com</code> (one site), or add the sites to the query: <code>q=return policy (site:shop-a.com OR site:shop-b.com)</code>.</p>
+
+<h2 id="response">Response</h2>
+<p>The same JSON: <code>kind</code>, <code>url</code>, <code>queries</code> (<code>request</code>, <code>nextPage</code>, <code>previousPage</code>), <code>context</code>, <code>searchInformation</code> and <code>items[]</code> with <code>title</code>, <code>htmlTitle</code>, <code>link</code>, <code>displayLink</code>, <code>snippet</code>, <code>htmlSnippet</code>, <code>formattedUrl</code>, <code>htmlFormattedUrl</code>. Errors come in Google's envelope: <code>{"error": {"code", "message", "errors", "status"}}</code>.</p>
+
+<h2 id="limits">Differences to know before you switch</h2>
+<ul class="note">
+<li><strong>Speed:</strong> answers take 10–30 seconds. Good for batch jobs, SEO scripts, back-office tools and site search with caching; not for search-as-you-type.</li>
+<li><strong>One search at a time:</strong> a burst of parallel searches can get a 429 answer; wait a few seconds and retry. A search that cannot finish returns a 503 in Google's error format, so a simple retry works.</li>
+<li><strong>Links:</strong> <code>link</code> is the page address where Google shows it. When Google keeps the address hidden, <code>link</code> is Google's own redirect link, which opens the page in a browser, and <code>displayLink</code> still names the real site.</li>
+<li><strong>Not returned:</strong> <code>pagemap</code>, <code>cacheId</code>, <code>labels</code>, <code>spelling</code> and <code>promotions</code>.</li>
+<li><strong>Result count:</strong> Google seldom prints a total any more, so <code>totalResults</code> is the number known to exist (a lower bound). At most 100 results per query, as with Google.</li>
+</ul>
+
+<h2 id="pricing">Plans</h2>
+<table>
+<tr><th>Plan</th><th>Price</th><th>Searches a month</th></tr>
+<tr><td>Basic</td><td>Free</td><td>50</td></tr>
+<tr><td>Pro</td><td>$9.99 / month</td><td>1,000 (then $0.01 each)</td></tr>
+<tr><td>Ultra</td><td>$34.99 / month</td><td>4,000 (then $0.009 each)</td></tr>
+<tr><td>Mega</td><td>$119.99 / month</td><td>14,000 (then $0.009 each)</td></tr>
+</table>
+<p>Plans as listed on RapidAPI on 15 December 2026. Billing, keys and cancellation are handled by RapidAPI.</p>
+
+<p><strong>Test your code now, while the old API still answers, and compare the two outputs side by side.</strong></p>
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/google-custom-search-json-api-alternative-drop-in-search">Start free on RapidAPI</a></p>
+
+<p><small>Independent service by highbrow_fame. Not affiliated with or endorsed by Google. Google is a trademark of Google LLC.</small></p>
+</main>
+<footer class="site">
+<p>Written with AI assistance. <a href="../">Home</a> · <a href="../actors/">All data APIs</a> · <a href="https://github.com/projectworks007/apify-data-mcp">GitHub</a></p>
+</footer>
+</body>
+</html>
