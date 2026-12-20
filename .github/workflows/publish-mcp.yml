@@ -1,0 +1,46 @@
+# Publishes servers/*.json to the official MCP Registry whenever a file there changes.
+# Signs in with GitHub's own short-lived identity for this repository (OIDC), so no key or secret is stored.
+# A server whose registry version already equals the file's version is skipped.
+name: Publish MCP servers
+
+on:
+  push:
+    branches: [main]
+    paths: ['servers/**']
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: publish-mcp
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz" | tar xz -C "$RUNNER_TEMP" mcp-publisher
+      - name: Publish the servers that changed
+        run: |
+          set -u
+          pub="$RUNNER_TEMP/mcp-publisher"
+          fail=0; signed_in=0
+          for f in servers/*.json; do
+            name="$(jq -r .name "$f")"; ver="$(jq -r .version "$f")"
+            enc="$(jq -rn --arg n "$name" '$n|@uri')"
+            live="$(curl -fsS "https://registry.modelcontextprotocol.io/v0/servers/$enc/versions/latest" | jq -r '(.server // .).version // ""' || true)"
+            if [ "$live" = "$ver" ]; then echo "up to date: $name $ver"; continue; fi
+            if [ "$signed_in" = 0 ]; then "$pub" login github-oidc; signed_in=1; fi
+            if "$pub" publish "$f"; then
+              echo "published: $name $ver (was ${live:-none})"
+            else
+              echo "::error::not published: $name $ver"; fail=1
+            fi
+          done
+          exit "$fail"
