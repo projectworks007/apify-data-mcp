@@ -21,7 +21,7 @@ Each tool is an [Apify](https://apify.com) Actor, served by Apify's hosted MCP s
 | [App & Game Store Data](#app-store-data) | Apps, games and extensions with ratings and user reviews from app stores, Steam and Chrome. | 5 |
 | [News & Trends Data](#news-and-trends) | Google Trends, Google News, Hacker News, Substack posts and podcasts for research and monitoring. | 10 |
 | [Australia & New Zealand Grocery Prices](#au-nz-grocery-prices) | Live prices, specials and unit prices from Coles, Woolworths, ALDI Australia and Woolworths NZ. | 5 |
-| [E-commerce Product Data](#ecommerce-products) | Product catalogues, prices and stock from online stores and supermarkets. | 4 |
+| [E-commerce Product Data](#ecommerce-products) | Product catalogues, prices and stock from online stores and supermarkets. | 3 |
 | [Events Data](#events-data) | Events with dates, venues, prices and organisers from Eventbrite and Meetup. | 2 |
 | [Finance & Filings Data](#finance-data) | Stock quotes, price history and fundamentals, plus SEC EDGAR company filings. | 2 |
 | [Hotel Prices Data](#hotel-prices) | Every booking site's price for chosen hotels and dates on Google Hotels. | 1 |
@@ -296,9 +296,9 @@ Supermarket product data for Australia and New Zealand: search Coles, Woolworths
 | [Woolworths Prices](https://apify.com/highbrow_fame/woolworths-au-products) | Woolworths grocery prices API: price, was-price, unit price, specials and stock for $0.70 per 1,000 products. Woolworths Australia supermarket products, barcode, ingredients, allergens, nutrition. Unofficial Woolworths API. Still returns prices while Woolworths online is down. |
 | [ALDI Prices](https://apify.com/highbrow_fame/aldi-au-products) | ALDI Australia grocery prices and Special Buys: product search and category links. Price, unit price, pack size, brand, category, on-sale dates, Super Savers flags. Unofficial ALDI Australia API. |
 | [Woolworths New Zealand](https://apify.com/highbrow_fame/woolworths-nz-products) | Woolworths New Zealand grocery prices API: price, was-price, unit price, specials, barcode and stock. Woolworths NZ supermarket products as JSON. Unofficial Woolworths NZ API. |
-| [Woolworths New Zealand](https://apify.com/highbrow_fame/woolworths-nz-products) | Woolworths New Zealand grocery prices API: price, was-price, unit price, specials, barcode and stock. Woolworths NZ supermarket products as JSON. Unofficial Woolworths NZ API. |
+| [Australia Supermarket Prices API: Coles, Woolworths, ALDI & IGA](https://apify.com/highbrow_fame/au-supermarket-prices) | Australian supermarket prices API: search Coles, Woolworths, ALDI and IGA in one run. Each product's price, was-price, special, unit price and pack size in AUD. Pay only for products delivered. Still returns Woolworths prices while its online shop is down. |
 
-Server URL: `https://mcp.apify.com/?tools=highbrow_fame/coles-au-products,highbrow_fame/woolworths-au-products,highbrow_fame/aldi-au-products,highbrow_fame/woolworths-nz-products,highbrow_fame/woolworths-nz-products`
+Server URL: `https://mcp.apify.com/?tools=highbrow_fame/coles-au-products,highbrow_fame/woolworths-au-products,highbrow_fame/aldi-au-products,highbrow_fame/woolworths-nz-products,highbrow_fame/au-supermarket-prices`
 
 Registry name: `io.github.projectworks007/au-nz-grocery-prices`
 
@@ -312,9 +312,8 @@ Product data from online stores and supermarkets: names, prices, promotions, sto
 | [Shopify Store](https://apify.com/highbrow_fame/shopify-store-products-api) | Full product catalogue of any Shopify store from its public products.json: title, vendor, type, tags, variants with price, SKU and stock, images, collections. Unofficial Shopify API. |
 | [Product Data Extractor API](https://apify.com/highbrow_fame/product-page-extractor-api) | Name, brand, price, currency, stock, rating, images, SKU/GTIN and variants from a product page's schema.org JSON-LD, microdata or Open Graph tags. One JSON record per URL. Product Data Extractor API. |
 | [UK Supermarket Prices API: Tesco, Sainsbury's, Asda, Morrisons](https://apify.com/highbrow_fame/uk-supermarket-prices) | UK supermarket prices API: search Tesco, Sainsbury's, Asda, Morrisons, Aldi & Lidl in one run. Each product's price, was-price, offer, unit price and pack size in GBP. Pay only for products delivered. |
-| [Australia Supermarket Prices API: Coles, Woolworths, ALDI & IGA](https://apify.com/highbrow_fame/au-supermarket-prices) | Australian supermarket prices API: search Coles, Woolworths, ALDI and IGA in one run. Each product's price, was-price, special, unit price and pack size in AUD. Pay only for products delivered. Still returns Woolworths prices while its online shop is down. |
 
-Server URL: `https://mcp.apify.com/?tools=highbrow_fame/shopify-store-products-api,highbrow_fame/product-page-extractor-api,highbrow_fame/uk-supermarket-prices,highbrow_fame/au-supermarket-prices`
+Server URL: `https://mcp.apify.com/?tools=highbrow_fame/shopify-store-products-api,highbrow_fame/product-page-extractor-api,highbrow_fame/uk-supermarket-prices`
 
 Registry name: `io.github.projectworks007/ecommerce-products`
 

@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?tools=highbrow_fame/shopify-store-products-api,highbrow_fame/product-page-extractor-api,highbrow_fame/uk-supermarket-prices,highbrow_fame/au-supermarket-prices"
+      "url": "https://mcp.apify.com/?tools=highbrow_fame/shopify-store-products-api,highbrow_fame/product-page-extractor-api,highbrow_fame/uk-supermarket-prices"
     }
   ]
 }

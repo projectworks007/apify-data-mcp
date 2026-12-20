@@ -3,7 +3,7 @@
   "name": "io.github.projectworks007/au-nz-grocery-prices",
   "title": "Australia & New Zealand Grocery Prices",
   "description": "Live prices, specials and unit prices from Coles, Woolworths, ALDI Australia and Woolworths NZ.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": {
     "url": "https://github.com/projectworks007/apify-data-mcp",
     "source": "github"
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?tools=highbrow_fame/coles-au-products,highbrow_fame/woolworths-au-products,highbrow_fame/aldi-au-products,highbrow_fame/woolworths-nz-products,highbrow_fame/woolworths-nz-products"
+      "url": "https://mcp.apify.com/?tools=highbrow_fame/coles-au-products,highbrow_fame/woolworths-au-products,highbrow_fame/aldi-au-products,highbrow_fame/woolworths-nz-products,highbrow_fame/au-supermarket-prices"
     }
   ]
 }
