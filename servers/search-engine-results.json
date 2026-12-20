@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.projectworks007/search-engine-results",
+  "title": "Search Engine Results",
+  "description": "Google Search, Google Images and Naver results plus Google Ads Transparency ads as JSON for agents.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/projectworks007/apify-data-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/projectworks007/apify-data-mcp#search-engine-results",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=highbrow_fame/google-ads-transparency,highbrow_fame/google-search-api,highbrow_fame/naver-search-api,highbrow_fame/google-images-api"
+    }
+  ]
+}

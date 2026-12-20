@@ -20,7 +20,7 @@ Each tool is an [Apify](https://apify.com) Actor, served by Apify's hosted MCP s
 | [YouTube Transcripts](#youtube-transcripts) | Transcripts of YouTube videos, playlists and channels with timestamps; SRT or WebVTT too. | 3 |
 | [App & Game Store Data](#app-store-data) | Apps, games and extensions with ratings and user reviews from app stores, Steam and Chrome. | 5 |
 | [News & Trends Data](#news-and-trends) | Google Trends, Google News, Hacker News, Substack posts and podcasts for research and monitoring. | 10 |
-| [Australia & New Zealand Grocery Prices](#au-nz-grocery-prices) | Live prices, specials and unit prices from Coles, Woolworths, ALDI Australia and Woolworths NZ. | 5 |
+| [Australia & New Zealand Grocery Prices](#au-nz-grocery-prices) | Live prices, specials and unit prices from Coles, Woolworths, ALDI, IGA Australia and Woolworths NZ. | 5 |
 | [E-commerce Product Data](#ecommerce-products) | Product catalogues, prices and stock from online stores and supermarkets. | 3 |
 | [Events Data](#events-data) | Events with dates, venues, prices and organisers from Eventbrite and Meetup. | 2 |
 | [Finance & Filings Data](#finance-data) | Stock quotes, price history and fundamentals, plus SEC EDGAR company filings. | 2 |
@@ -29,6 +29,7 @@ Each tool is an [Apify](https://apify.com) Actor, served by Apify's hosted MCP s
 | [Company Data](#company-data) | Company data for AI agents: enrich a domain, UK Companies House records, Y Combinator companies. | 3 |
 | [Web & Developer Data Tools](#web-and-dev-tools) | Website tech stacks, domain WHOIS/DNS/SSL, sitemaps, PDF text, GitHub trending and more. | 11 |
 | [Shopify Store Audits](#shopify-store-audits) | Audit Shopify stores: AI readiness, EU customs SKU/GTIN coverage, ScriptTags ending 1 Mar 2027. | 2 |
+| [Search Engine Results](#search-engine-results) | Google Search, Google Images and Naver results plus Google Ads Transparency ads as JSON for agents. | 4 |
 
 ## Connect
 
@@ -430,6 +431,22 @@ Check any list of Shopify stores from public data: product feed completeness, AI
 Server URL: `https://mcp.apify.com/?tools=highbrow_fame/shopify-script-tag-checker,highbrow_fame/shopify-ai-readiness-audit`
 
 Registry name: `io.github.projectworks007/shopify-store-audits`
+
+<a id="search-engine-results"></a>
+## Search Engine Results
+
+Google Search, Google Images and Naver results plus Google Ads Transparency ads as JSON for agents.
+
+| Tool | What it returns |
+|---|---|
+| [Google Ads Transparency](https://apify.com/highbrow_fame/google-ads-transparency) | Scrape the Google Ads Transparency Center: every ad an advertiser runs, with the ad copy, image or YouTube video, first and last shown dates and regions. Search by name, website or advertiser ID. |
+| [Google Search API](https://apify.com/highbrow_fame/google-search-api) | Google search results as JSON for any query, country, language and device: rank, title, real destination URL, snippet and date, plus People also ask and related searches. Pay per result. |
+| [Naver Search API](https://apify.com/highbrow_fame/naver-search-api) | Naver Shopping, blog, news, cafe, image, book and local search via Naver's official Open API, plus DataLab trends. Clean JSON with prices, malls, brands and categories. Bring your own free key. |
+| [Google Images API](https://apify.com/highbrow_fame/google-images-api) | Google Images results as JSON for any query, country and language: original image URL, width and height, thumbnail, source page and domain. Filter by size, type, color and time. Pay per image. |
+
+Server URL: `https://mcp.apify.com/?tools=highbrow_fame/google-ads-transparency,highbrow_fame/google-search-api,highbrow_fame/naver-search-api,highbrow_fame/google-images-api`
+
+Registry name: `io.github.projectworks007/search-engine-results`
 
 ## Notes
 
